@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/coder/websocket v1.8.15
-	github.com/everything-dies/mechanization-takes-command v0.19.0
+	github.com/everything-dies/mechanization-takes-command v0.20.0
 	github.com/everything-dies/mtc-auth v0.1.3
 	github.com/everything-dies/mtc-blob v0.1.0
 	github.com/everything-dies/mtc-coalesce v0.1.0
@@ -13,7 +13,7 @@ require (
 	github.com/everything-dies/mtc-guard v0.1.1
 	github.com/everything-dies/mtc-kafka v0.1.0
 	github.com/everything-dies/mtc-pubsub v0.1.0
-	github.com/everything-dies/mtc-realtime v0.1.1
+	github.com/everything-dies/mtc-realtime v0.3.0
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/golang-jwt/jwt/v5 v5.4.0

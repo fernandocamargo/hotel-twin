@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
-	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
@@ -48,10 +48,9 @@ func TestSyntheticClient(t *testing.T) {
 }
 
 func TestOpenAICompatClient(t *testing.T) {
-	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	rt := roundTripperFunc(func(r *http.Request) (*http.Response, error) {
 		if r.Header.Get("Authorization") != "Bearer test-key" {
-			w.WriteHeader(http.StatusUnauthorized)
-			return
+			return &http.Response{StatusCode: http.StatusUnauthorized, Body: io.NopCloser(strings.NewReader(""))}, nil
 		}
 
 		type Request struct {
@@ -60,20 +59,23 @@ func TestOpenAICompatClient(t *testing.T) {
 		var req Request
 		_ = json.NewDecoder(r.Body).Decode(&req)
 		if req.Model != "test-model" {
-			w.WriteHeader(http.StatusBadRequest)
-			return
+			return &http.Response{StatusCode: http.StatusBadRequest, Body: io.NopCloser(strings.NewReader(""))}, nil
 		}
 
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte("{\"choices\": [{\"message\": {\"content\": \"```json\\n{\\\"sentiment\\\": \\\"positive\\\", \\\"category\\\": \\\"general\\\", \\\"priority\\\": \\\"normal\\\", \\\"summary\\\": \\\"Good stay\\\"}\\n```\"}}]}"))
-	}))
-	defer ts.Close()
+		respJSON := `{"choices": [{"message": {"content": "{\"sentiment\": \"positive\", \"category\": \"general\", \"priority\": \"normal\", \"summary\": \"Good stay\"}"}}]}`
+
+		return &http.Response{
+			StatusCode: http.StatusOK,
+			Header:     http.Header{"Content-Type": []string{"application/json"}},
+			Body:       io.NopCloser(strings.NewReader(respJSON)),
+		}, nil
+	})
 
 	c := &OpenAICompatClient{
-		BaseURL:    ts.URL,
+		BaseURL:    "http://test",
 		Model:      "test-model",
 		APIKey:     "test-key",
-		HTTPClient: ts.Client(),
+		HTTPClient: &http.Client{Transport: rt},
 	}
 
 	res, err := c.TriageReview(context.Background(), conciergellm.TriageRequest{Text: "Good stay"})

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	conciergellm "example.com/hotel-twin/services/concierge-llm"
+	"github.com/everything-dies/mechanization-takes-command/platform"
 )
 
 var _ conciergellm.Client = (*SyntheticClient)(nil)
@@ -60,10 +61,11 @@ func (s *SyntheticClient) TriageReview(ctx context.Context, req conciergellm.Tri
 }
 
 type OpenAICompatClient struct {
-	BaseURL    string
-	Model      string
-	APIKey     string
-	HTTPClient *http.Client
+	BaseURL        string
+	Model          string
+	APIKey         string
+	LocalitySecret []byte
+	HTTPClient     *http.Client
 }
 
 func (c *OpenAICompatClient) TriageReview(ctx context.Context, req conciergellm.TriageRequest) (conciergellm.TriageResult, error) {
@@ -71,26 +73,33 @@ func (c *OpenAICompatClient) TriageReview(ctx context.Context, req conciergellm.
 		return conciergellm.TriageResult{}, err
 	}
 
-	type Message struct {
-		Role    string `json:"role"`
-		Content string `json:"content"`
-	}
-
-	type Request struct {
-		Model       string    `json:"model"`
-		Messages    []Message `json:"messages"`
-		Temperature float64   `json:"temperature"`
-	}
-
 	sysMsg := "You are a hotel review triaging assistant. Analyze the review and output only JSON with keys: 'sentiment' (positive, negative, neutral), 'category' (billing, housekeeping, service, general), 'priority' (high, normal, low), 'summary' (brief 1-sentence)."
-	body, err := json.Marshal(Request{
-		Model:       c.Model,
-		Temperature: 0,
-		Messages: []Message{
-			{Role: "system", Content: sysMsg},
-			{Role: "user", Content: req.Text},
+
+	chatReq := OpenAIChatRequest{
+		Payload: OpenAIRequestPayload{
+			Messages: []Message{
+				{Role: "system", Content: sysMsg},
+				{Role: "user", Content: req.Text},
+			},
 		},
-	})
+	}
+
+	caps := []Capability[OpenAIChatRequest]{
+		WithModel(c.Model),
+		WithTemperature(0),
+	}
+	if len(c.LocalitySecret) > 0 {
+		if tenant, ok := platform.TenantFromContext(ctx); ok && tenant != "" {
+			caps = append(caps, WithTenantLocalityKey(c.LocalitySecret, tenant, req.ReviewID, "concierge-triage", sysMsg))
+		}
+	}
+	builder := NewRequestBuilder(caps...)
+
+	if err := builder.Build(&chatReq, c.Model); err != nil {
+		return conciergellm.TriageResult{}, err
+	}
+
+	body, err := json.Marshal(chatReq.Payload)
 	if err != nil {
 		return conciergellm.TriageResult{}, err
 	}
@@ -102,6 +111,11 @@ func (c *OpenAICompatClient) TriageReview(ctx context.Context, req conciergellm.
 	httpReq.Header.Set("Content-Type", "application/json")
 	if c.APIKey != "" {
 		httpReq.Header.Set("Authorization", "Bearer "+c.APIKey)
+	}
+	for k, v := range chatReq.Headers {
+		for _, val := range v {
+			httpReq.Header.Add(k, val)
+		}
 	}
 
 	client := c.HTTPClient
@@ -179,10 +193,15 @@ func NewFromEnv() conciergellm.Client {
 	apiKey := os.Getenv("CONCIERGE_LLM_API_KEY")
 
 	if baseURL != "" && model != "" {
+		var localitySecret []byte
+		if secret := os.Getenv("CONCIERGE_LLM_LOCALITY_SECRET"); secret != "" {
+			localitySecret = []byte(secret)
+		}
 		return &OpenAICompatClient{
-			BaseURL: baseURL,
-			Model:   model,
-			APIKey:  apiKey,
+			BaseURL:        baseURL,
+			Model:          model,
+			APIKey:         apiKey,
+			LocalitySecret: localitySecret,
 			HTTPClient: &http.Client{
 				Timeout: 10 * time.Second,
 			},
