@@ -8,13 +8,13 @@ require (
 	github.com/everything-dies/mtc-auth v0.1.3
 	github.com/everything-dies/mtc-blob v0.1.0
 	github.com/everything-dies/mtc-coalesce v0.2.0
-	github.com/everything-dies/mtc-sim v0.4.0
 	github.com/everything-dies/mtc-graphql v0.1.2
 	github.com/everything-dies/mtc-grpc v0.1.0
 	github.com/everything-dies/mtc-guard v0.1.1
 	github.com/everything-dies/mtc-kafka v0.1.0
 	github.com/everything-dies/mtc-pubsub v0.1.0
 	github.com/everything-dies/mtc-realtime v0.3.0
+	github.com/everything-dies/mtc-sim v0.4.0
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/golang-jwt/jwt/v5 v5.4.0
