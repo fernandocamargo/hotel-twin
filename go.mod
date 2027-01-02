@@ -7,7 +7,8 @@ require (
 	github.com/everything-dies/mechanization-takes-command v0.20.0
 	github.com/everything-dies/mtc-auth v0.1.3
 	github.com/everything-dies/mtc-blob v0.1.0
-	github.com/everything-dies/mtc-coalesce v0.1.0
+	github.com/everything-dies/mtc-coalesce v0.2.0
+	github.com/everything-dies/mtc-sim v0.4.0
 	github.com/everything-dies/mtc-graphql v0.1.2
 	github.com/everything-dies/mtc-grpc v0.1.0
 	github.com/everything-dies/mtc-guard v0.1.1

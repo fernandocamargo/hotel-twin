@@ -174,8 +174,8 @@ github.com/everything-dies/mtc-auth v0.1.3 h1:QD7+wKcdTxnuxuo0rU5hRPf9CTlbUB8yJU
 github.com/everything-dies/mtc-auth v0.1.3/go.mod h1:iX3qaRNHY/vhbdjBDQsmw1GD93rD3+EBgWX2GzuGzJE=
 github.com/everything-dies/mtc-blob v0.1.0 h1:zZKYyW+wPSJ1mpQnf37eAwvuPMYufKE8OvMzbd6x7qg=
 github.com/everything-dies/mtc-blob v0.1.0/go.mod h1:VSkJgRGn6ygFBiK1mzW/aFZE30aeMO7S3aBFxGWDdkA=
-github.com/everything-dies/mtc-coalesce v0.1.0 h1:4p3LG/62wNP7pXKRS31+odvtYIv3OsUj1SMQdqp/Fss=
-github.com/everything-dies/mtc-coalesce v0.1.0/go.mod h1:PXex48PT/DYHIaAI2vT7c8d4XW2BECanHtAhQNiVnW8=
+github.com/everything-dies/mtc-coalesce v0.2.0 h1:IKdEYMGPLh6xtESY62BSe1kA5uqHztlamoGGSqBUoVk=
+github.com/everything-dies/mtc-coalesce v0.2.0/go.mod h1:PXex48PT/DYHIaAI2vT7c8d4XW2BECanHtAhQNiVnW8=
 github.com/everything-dies/mtc-graphql v0.1.2 h1:Od5qfyqEE6iAoIqzIeO74ZmZ8Fnl4BJvvZq/YAeViRs=
 github.com/everything-dies/mtc-graphql v0.1.2/go.mod h1:tMZAmlVrQT5YfzU6RlDmStYSNnijk97pS5FOrR0h3lU=
 github.com/everything-dies/mtc-grpc v0.1.0 h1:zrYg3U98opEYlWSw7YTgDkTLNOxTWLOiwmSqOlNmLKo=
@@ -188,6 +188,8 @@ github.com/everything-dies/mtc-pubsub v0.1.0 h1:Kdycw4xXaPWVqHOmTUiCOVNzsezCDHpP
 github.com/everything-dies/mtc-pubsub v0.1.0/go.mod h1:aH/JECldSvgJtwa2fQxj0MuEwsnPYrO5JrvDeSoxeLQ=
 github.com/everything-dies/mtc-realtime v0.3.0 h1:ktMuV9+GSgRaS0Ervmvw0QbG6P90g48+s6gLKUGOww4=
 github.com/everything-dies/mtc-realtime v0.3.0/go.mod h1:GGNuYFgopPEoNeXVN7TtEjm5KKNjPF8DWlnX0BwiYAg=
+github.com/everything-dies/mtc-sim v0.4.0 h1:wC++8vK1lFla/bM57KlM0nv8ByYURgxgsLnDI1naZCw=
+github.com/everything-dies/mtc-sim v0.4.0/go.mod h1:9b2OVzPQydRYzuNjzeegSHtq1IRdFkG3cIQXAyt0dMM=
 github.com/failsafe-go/failsafe-go v0.9.8 h1:NzahTEc+vg6FqCJV0Sy9mgwcaCemB81c8iSHWTF/urU=
 github.com/failsafe-go/failsafe-go v0.9.8/go.mod h1:wMKUFRbxxjWwvwhJttSiim9BaQssrlZV4lk0IwPkwUc=
 github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
